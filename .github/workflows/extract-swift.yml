@@ -1,4 +1,4 @@
-name: Extract Swift GLB asset
+name: Extract 3D assets
 on:
   workflow_dispatch:
   push:
@@ -17,18 +17,22 @@ jobs:
         with:
           ref: 3d-house-upgrade
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Download uploaded archive from main
-        run: curl -fL "https://raw.githubusercontent.com/UdhayaKumar-25/Udhaya-residence/main/swift-2024.zip" -o /tmp/swift-2024.zip
-      - name: Extract original GLB
+      - name: Download uploaded source assets from main
+        run: |
+          curl -fL "https://raw.githubusercontent.com/UdhayaKumar-25/Udhaya-residence/main/swift-2024.zip" -o /tmp/swift-2024.zip
+          curl -fL "https://raw.githubusercontent.com/UdhayaKumar-25/Udhaya-residence/main/appartement-compressed-compressed.glb" -o /tmp/appartement.glb
+      - name: Extract and stage original models
         run: |
           mkdir -p assets
           unzip -p /tmp/swift-2024.zip "source/Swift 2024.glb" > assets/swift-2024.glb
+          cp /tmp/appartement.glb assets/appartement.glb
           test -s assets/swift-2024.glb
-          file assets/swift-2024.glb
-      - name: Commit standalone model to development branch
+          test -s assets/appartement.glb
+          file assets/swift-2024.glb assets/appartement.glb
+      - name: Commit standalone models to development branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/swift-2024.glb
-          git commit -m "Add standalone Swift GLB model asset" || exit 0
+          git add assets/swift-2024.glb assets/appartement.glb
+          git commit -m "Add apartment furniture GLB source asset" || exit 0
           git push origin HEAD:3d-house-upgrade
