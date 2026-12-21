@@ -82,11 +82,12 @@ function loadFurnitureAsset(key,url,nodeName,place,fitAxis,fitSize,rotationY=0){
  }).catch(err=>{console.error(key+' model failed to load',err);modelStatus.textContent=key+' model failed to load';});
 }
 function groundFurniture(){
- // Separate user-supplied models; positioned within the existing living room only.
+ // TV is fixed to the east wall and faces west toward the kitchen/living side.
  loadFurnitureAsset('tv','/Udhaya-residence/assets/tv-unit.glb?v=20261221','SmartTV_PSX',
-  {x:X(449),z:Z(570)},'height',2.8,-Math.PI/2);
+  {x:X(460),z:Z(570)},'height',2.8,Math.PI);
+ // Sofa runs alongside the kitchen-side wall and faces east toward the TV.
  loadFurnitureAsset('sofa','/Udhaya-residence/assets/sofa.glb?v=20261221','Monterosso_Left_Hand_Facing_Corner_Sofa',
-  {x:X(395),z:Z(595)},'width',8.2,0);
+  {x:X(410),z:Z(570)},'width',8.2,Math.PI/2);
 }
 
 let swiftModelPromise=null;
