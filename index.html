@@ -53,6 +53,42 @@ function bed(a,b,c,d,y){P(a,b,c,d,y,1.2,wood);P(a+3,b+3,c-3,d-3,y+1.2,.5,white);
 function cyl(r,h,x,y,z,c,segments=24){const m=new T.Mesh(new T.CylinderGeometry(r,r,h,segments),mat(c));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;G.add(m);return m}
 function detailBox(w,h,d,x,y,z,c){return box(w,h,d,x,y,z,c)}
 
+
+const furnitureModels={};
+function loadFurnitureAsset(key,url,nodeName,place,fitAxis,fitSize,rotationY=0){
+ if(!furnitureModels[key]){
+  furnitureModels[key]=new Promise((resolve,reject)=>{
+   new T.GLTFLoader().load(url,gltf=>resolve(gltf.scene),undefined,err=>reject(err));
+  });
+ }
+ const target=G;
+ furnitureModels[key].then(source=>{
+  if(!target||G!==target)return;
+  const copy=source.clone(true);copy.updateMatrixWorld(true);
+  const part=copy.getObjectByName(nodeName);
+  if(!part)throw new Error(key+' model node not found: '+nodeName);
+  target.attach(part);
+  const bounds=new T.Box3().setFromObject(part);
+  const size=bounds.getSize(new T.Vector3());
+  const horizontal=Math.max(size.x,size.z);
+  const factor=fitAxis==='height'?fitSize/size.y:fitSize/horizontal;
+  const pivot=new T.Group();pivot.position.copy(bounds.getCenter(new T.Vector3()));target.add(pivot);pivot.attach(part);
+  pivot.rotation.y=rotationY;pivot.scale.setScalar(factor);pivot.updateMatrixWorld(true);
+  const fitted=new T.Box3().setFromObject(pivot),center=fitted.getCenter(new T.Vector3());
+  pivot.position.y+=.16-fitted.min.y;
+  pivot.position.x+=place.x-center.x;pivot.position.z+=place.z-center.z;
+  pivot.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  if(typeof draw==='function')draw();
+ }).catch(err=>{console.error(key+' model failed to load',err);modelStatus.textContent=key+' model failed to load';});
+}
+function groundFurniture(){
+ // Separate user-supplied models; positioned within the existing living room only.
+ loadFurnitureAsset('tv','/Udhaya-residence/assets/tv-unit.glb?v=20261221','SmartTV_PSX',
+  {x:X(449),z:Z(570)},'height',2.8,-Math.PI/2);
+ loadFurnitureAsset('sofa','/Udhaya-residence/assets/sofa.glb?v=20261221','Monterosso_Left_Hand_Facing_Corner_Sofa',
+  {x:X(395),z:Z(595)},'width',8.2,0);
+}
+
 let swiftModelPromise=null;
 function loadSwiftModel(){
  if(!swiftModelPromise){
@@ -95,7 +131,7 @@ function ground(H,cut){
  stairs(0,10.5);
  if(!cut)return;
  // The approved apartment GLB supplies the living/kitchen furniture section.
- P(332,414,349,465,.15,2.5,wood);bed(216,774,294,870,.15);P(207,685,232,702,.15,1.4,white);P(280,670,294,685,.15,2.6,white);car();
+ P(332,414,349,465,.15,2.5,wood);bed(216,774,294,870,.15);P(207,685,232,702,.15,1.4,white);P(280,670,294,685,.15,2.6,white);groundFurniture();car();
  [['Kitchen 9\'4½" × 10\'9"',260,490],['Pooja 5\' × 4\'',366,440],['Living 9\'9" × 15\'',400,600],['Bath 6\'6" × 4\'',258,695],['Bedroom 10\'6" × 11\'4½"',272,800],['Parking',405,780],['Sitout',445,696]].forEach(l=>label(...l,H+1))}
 
 function first(y,H,cut){
