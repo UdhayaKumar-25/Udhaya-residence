@@ -59,7 +59,7 @@ function car(){
   model.scale.setScalar(scale);
   model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
   wrap.add(model);
-  wrap.rotation.y=-Math.PI/2;
+  wrap.rotation.y=0;
   wrap.position.set(X(405),0,Z(850));
   target.add(wrap);
  },undefined,err=>console.error('Swift 2024 model failed to load',err));
