@@ -19,7 +19,6 @@ button[aria-pressed=true]{background:#3a3b3f;color:#fff}
 <header><h1>Udhaykumar residence</h1></header><div id="v"></div><div id="model-status" role="status">Loading the original Swift 3D model…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 <script>
 const T=THREE,el=document.getElementById('v'),R=new T.WebGLRenderer({antialias:true,alpha:true}),modelStatus=document.getElementById('model-status');
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;el.appendChild(R.domElement);
@@ -53,34 +52,6 @@ function bed(a,b,c,d,y){P(a,b,c,d,y,1.2,wood);P(a+3,b+3,c-3,d-3,y+1.2,.5,white);
 
 function cyl(r,h,x,y,z,c,segments=24){const m=new T.Mesh(new T.CylinderGeometry(r,r,h,segments),mat(c));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;G.add(m);return m}
 function detailBox(w,h,d,x,y,z,c){return box(w,h,d,x,y,z,c)}
-let apartmentLivingPromise=null;
-function loadApartmentLiving(){
- if(!apartmentLivingPromise){
-  apartmentLivingPromise=new Promise((resolve,reject)=>{
-   const draco=new T.DRACOLoader();draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
-   const loader=new T.GLTFLoader();loader.setDRACOLoader(draco);
-   loader.load('/Udhaya-residence/assets/appartement.glb?v=20261221',gltf=>resolve(gltf.scene),undefined,err=>reject(new Error('Apartment furniture GLB could not load: '+(err&&err.message?err.message:'check asset URL'))));
-  });
- }
- return apartmentLivingPromise;
-}
-function apartmentLiving(){
- const target=G;
- loadApartmentLiving().then(source=>{
-  if(!target||G!==target)return;
-  const scene=source.clone(true);scene.updateMatrixWorld(true);
-  const section=scene.getObjectByName('Sala_Cozinha_4');
-  if(!section)throw new Error('Sala_Cozinha section was not found in the apartment GLB');
-  target.attach(section);
-  const bounds=new T.Box3().setFromObject(section),center=bounds.getCenter(new T.Vector3());
-  const pivot=new T.Group();pivot.position.copy(center);target.add(pivot);pivot.attach(section);
-  pivot.rotation.y=Math.PI/2;pivot.scale.setScalar(.68);pivot.updateMatrixWorld(true);
-  const fitted=new T.Box3().setFromObject(pivot),fittedCenter=fitted.getCenter(new T.Vector3());
-  pivot.position.x+=X(399)-fittedCenter.x;pivot.position.z+=Z(571)-fittedCenter.z;pivot.position.y+=.15-fitted.min.y;
-  pivot.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  modelStatus.textContent='Apartment living-room and kitchen model loaded';if(typeof draw==='function')draw();
- }).catch(err=>{console.error('Apartment furniture could not be loaded:',err);modelStatus.textContent='Apartment model failed: '+(err&&err.message?err.message:'unknown error');});
-}
 
 let swiftModelPromise=null;
 function loadSwiftModel(){
@@ -124,7 +95,7 @@ function ground(H,cut){
  stairs(0,10.5);
  if(!cut)return;
  // The approved apartment GLB supplies the living/kitchen furniture section.
- P(332,414,349,465,.15,2.5,wood);bed(216,774,294,870,.15);P(207,685,232,702,.15,1.4,white);P(280,670,294,685,.15,2.6,white);apartmentLiving();car();
+ P(332,414,349,465,.15,2.5,wood);bed(216,774,294,870,.15);P(207,685,232,702,.15,1.4,white);P(280,670,294,685,.15,2.6,white);car();
  [['Kitchen 9\'4½" × 10\'9"',260,490],['Pooja 5\' × 4\'',366,440],['Living 9\'9" × 15\'',400,600],['Bath 6\'6" × 4\'',258,695],['Bedroom 10\'6" × 11\'4½"',272,800],['Parking',405,780],['Sitout',445,696]].forEach(l=>label(...l,H+1))}
 
 function first(y,H,cut){
