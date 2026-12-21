@@ -18,7 +18,6 @@ button[aria-pressed=true]{background:#3a3b3f;color:#fff}
 </style></head><body>
 <header><h1>Udhaykumar residence</h1></header><div id="v"></div><div id="model-status" role="status">Loading the original Swift 3D model…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const T=THREE,el=document.getElementById('v'),R=new T.WebGLRenderer({antialias:true,alpha:true}),modelStatus=document.getElementById('model-status');
@@ -93,22 +92,14 @@ function groundFurniture(){
 let swiftModelPromise=null;
 function loadSwiftModel(){
  if(!swiftModelPromise){
-  swiftModelPromise=(async()=>{
-   const response=await fetch('https://raw.githubusercontent.com/UdhayaKumar-25/Udhaya-residence/main/swift-2024.zip');
-   if(!response.ok)throw new Error('Could not download swift-2024.zip: '+response.status);
-   const zip=await JSZip.loadAsync(await response.arrayBuffer());
-   const entry=zip.file('source/Swift 2024.glb');
-   if(!entry)throw new Error('source/Swift 2024.glb was not found inside swift-2024.zip');
-   const bytes=await entry.async('arraybuffer');
-   return await new Promise((resolve,reject)=>{
-    new T.GLTFLoader().parse(bytes,'',gltf=>resolve(gltf.scene),reject);
-   });
-  })();
+  swiftModelPromise=new Promise((resolve,reject)=>{
+   new T.GLTFLoader().load('assets/swift-2024.glb',gltf=>resolve(gltf.scene),undefined,err=>reject(new Error('Could not load assets/swift-2024.glb: '+(err&&err.message?err.message:'check asset URL'))));
+  });
  }
  return swiftModelPromise;
 }
 function car(){
- // Load the user's actual Swift GLB from the ZIP uploaded to the repository.
+ // Load the extracted original Swift GLB as a standalone asset.
  const anchor=new T.Group();
  anchor.rotation.y=-Math.PI/2;
  anchor.position.set(X(405),0,Z(825));
