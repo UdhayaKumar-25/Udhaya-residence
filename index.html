@@ -93,7 +93,7 @@ let swiftModelPromise=null;
 function loadSwiftModel(){
  if(!swiftModelPromise){
   swiftModelPromise=new Promise((resolve,reject)=>{
-   new T.GLTFLoader().load('assets/swift-2024.glb',gltf=>resolve(gltf.scene),undefined,err=>reject(new Error('Could not load assets/swift-2024.glb: '+(err&&err.message?err.message:'check asset URL'))));
+   new T.GLTFLoader().load('/Udhaya-residence/assets/swift-2024.glb?v=20261221',gltf=>resolve(gltf.scene),undefined,err=>reject(new Error('Could not load the original Swift GLB: '+(err&&err.message?err.message:'check Pages asset URL'))));
   });
  }
  return swiftModelPromise;
@@ -116,10 +116,10 @@ function car(){
   model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   anchor.add(model);
-  modelStatus.textContent='Original Swift 3D model loaded';
+  modelStatus.textContent='Original Maruti Suzuki Swift 3D model loaded'; console.info('Original Swift GLB loaded; dimensions:',size.x,size.y,size.z,'scale:',scale);
   // The scene is rendered on demand, so redraw after the async GLB finishes loading.
   if(typeof draw==='function')draw();
- }).catch(err=>{console.error('Swift 3D model could not be loaded:',err);modelStatus.textContent='Swift model failed to load: '+(err&&err.message?err.message:'unknown error');});
+ }).catch(err=>{console.error('Swift 3D model could not be loaded:',err);modelStatus.textContent='Original Swift GLB failed: '+(err&&err.message?err.message:'unknown error');});
 }
 function rail(a,b,c,d,y){P(a,b,c,d,y,3,glass,.35);P(a,b,c,d,y+3,.2,char)}
 
