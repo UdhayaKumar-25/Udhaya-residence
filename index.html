@@ -73,7 +73,7 @@ function loadFurnitureAsset(key,url,nodeName,place,fitAxis,fitSize,rotationY=0){
   const horizontal=Math.max(size.x,size.z);
   const factor=fitAxis==='height'?fitSize/size.y:fitSize/horizontal;
   const pivot=new T.Group();pivot.position.copy(bounds.getCenter(new T.Vector3()));target.add(pivot);pivot.attach(part);
-  pivot.rotation.y=rotationY;pivot.scale.setScalar(factor);pivot.updateMatrixWorld(true);
+  pivot.scale.setScalar(factor);pivot.updateMatrixWorld(true);part.rotation.y+=rotationY;part.updateMatrixWorld(true);
   const fitted=new T.Box3().setFromObject(pivot),center=fitted.getCenter(new T.Vector3());
   pivot.position.y+=.16-fitted.min.y;
   pivot.position.x+=place.x-center.x;pivot.position.z+=place.z-center.z;
