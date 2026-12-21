@@ -89,11 +89,11 @@ function loadFurnitureAsset(key,url,nodeName,place,fitAxis,fitSize,rotationY=0){
 }
 function groundFurniture(){
  // TV is fixed to the east wall and faces west toward the kitchen/living side.
- loadFurnitureAsset('tv','/Udhaya-residence/assets/tv-unit.glb?v=20261223','SmartTV_PSX',
+ loadFurnitureAsset('tv','/Udhaya-residence/assets/tv-unit.glb?v=20261224','SmartTV_PSX',
   {x:X(460),z:Z(570)},'height',2.8,Math.PI);
  // Sofa runs alongside the kitchen-side wall and faces east toward the TV.
  loadFurnitureAsset('sofa','/Udhaya-residence/assets/sofa.glb?v=20261222','Monterosso_Left_Hand_Facing_Corner_Sofa',
-  {x:X(410),z:Z(570)},'width',8.2,0);
+  {x:X(400),z:Z(570)},'width',8.2,0);
 }
 
 let swiftModelPromise=null;
