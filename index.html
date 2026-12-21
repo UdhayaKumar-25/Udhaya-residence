@@ -53,74 +53,7 @@ function bed(a,b,c,d,y){P(a,b,c,d,y,1.2,wood);P(a+3,b+3,c-3,d-3,y+1.2,.5,white);
 function cyl(r,h,x,y,z,c,segments=24){const m=new T.Mesh(new T.CylinderGeometry(r,r,h,segments),mat(c));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;G.add(m);return m}
 function detailBox(w,h,d,x,y,z,c){return box(w,h,d,x,y,z,c)}
 function groundFurniture(){
- // KITCHEN — warm walnut cabinetry, ivory quartz counters and appliance detailing.
- P(238,420,300,434,.18,2.25,wood);P(238,420,300,434,2.43,.16,0xe8e2d8);
- P(238,420,244,434,.35,1.85,0x604331);P(259,420,265,434,.35,1.85,0x604331);P(280,420,286,434,.35,1.85,0x604331);
- P(238,438,250,493,.18,2.2,wood);P(238,438,250,493,2.38,.16,0xe8e2d8);
- P(238,438,250,444,.35,1.85,0x604331);P(238,459,250,465,.35,1.85,0x604331);P(238,480,250,486,.35,1.85,0x604331);
- // Upper cabinets and backsplash.
- P(238,420,300,424,4.55,1.45,0x9b7658);P(238,424,300,425,4.55,1.45,0xc9b9a7);
- P(239,438,243,493,4.55,1.35,0x9b7658);P(243,438,244,493,4.55,1.35,0xc9b9a7);
- P(238,435,300,438,2.65,1.7,0xd8d0c5);
- // Tall refrigerator, sink, hob and oven.
- P(288,438,301,453,.18,6.2,0x777b80);P(289,438,300,452,6.38,.12,0xd8dadd);
- P(264,423,278,430,2.61,.05,0x34383b);P(245,444,253,452,2.56,.04,0x4b5053);
- P(263,421,279,422,2.68,.08,0xb5b7b8);
- P(265,423,277,424,1.0,.08,0x25282b);
- // POOJA — carved walnut mandir with raised plinth and illuminated niche.
- P(333,418,350,445,.18,.55,0x8a5a3b);P(335,420,348,443,.73,2.5,0x6d4935);
- P(336,421,347,439,3.23,.18,0xc9a66b);P(337,423,346,438,3.41,.12,0xeee5d6);
- P(334,419,349,421,3.5,.18,0x9b7048);P(334,439,349,441,3.5,.18,0x9b7048);
- P(336,421,337,439,3.6,.5,0xd9b36f);P(346,421,347,439,3.6,.5,0xd9b36f);
- cyl(.2,.22,X(341),3.55,Z(430),0xd9a441,16);
- // DINING — compact six-seat walnut table in the existing open dining zone.
- P(365,430,414,451,.2,.25,0x76513a);P(367,432,412,449,.45,.12,0xe5ddd1);
- for(const x of [371,407])for(const z of [434,447])box(.16,1.8,.16,X(x),.2,Z(z),0x604331);
- // Chairs are kept within the dining zone; upholstered seats and backs.
- for(const [x,z] of [[360,435],[360,446],[419,435],[419,446],[383,424],[397,424]]){
-  P(x-3,z-2,x+3,z+2,.2,.55,0x9b8878);
-  P(x-3,z-2,x+3,z-1,.75,1.25,0x76513a);
- }
- // LIVING — full upholstered sectional, separate cushions, layered rug and coffee table.
- P(344,486,445,570,.18,.08,0xd8cfc2);
- P(345,488,365,555,.28,1.15,0x8f7c6d);P(345,488,445,502,.28,1.15,0x8f7c6d);
- P(347,490,363,552,1.43,.65,0xb9a999);P(347,490,442,500,1.43,.65,0xb9a999);
- // Individual seat cushions and contrasting throw pillows.
- for(const [x,z,c] of [[350,508,0xe7dfd4],[350,526,0x9e8778],[350,543,0xe7dfd4],[373,493,0xe7dfd4],[395,493,0xc8b7a5],[419,493,0xe7dfd4]]){
-  P(x,z,x+10,z+7,2.08,.12,c);
- }
- P(349,494,360,508,2.2,.18,0xe7ded2);P(349,519,360,533,2.2,.18,0x8c7770);P(349,539,360,550,2.2,.18,0xe7ded2);
- // Walnut coffee table with pale stone top and slim legs.
- P(374,514,414,540,.28,.38,wood);P(373,513,415,541,.66,.1,0xe6e0d7);
- for(const x of [376,412])for(const z of [516,538])box(.12,.65,.12,X(x),.28,Z(z),0x4a3830);
- // TV feature wall, fluted walnut side panels, floating console and screen.
- P(438,514,450,553,.18,1.15,wood);P(438,514,450,553,1.33,.12,0x4b3b32);
- P(438,522,440,546,1.55,3.2,0x111315);
- for(let z=516;z<553;z+=2.1)P(436,z,438,z+.65,.18,4.6,0x76513a);
- // Bedroom — upholstered king bed, headboard, bedside tables and wardrobe.
- P(216,774,294,781,.18,2.5,0x8a6b5b);
- P(216,785,294,862,.18,.55,0x9b8878);
- P(219,788,291,859,.73,.22,0xf0ece5);
- P(220,790,244,806,.96,.2,0xffffff);P(266,790,290,806,.96,.2,0xffffff);
- P(245,813,288,856,.96,.12,0xb8a99a);
- P(207,785,218,803,.18,1.65,wood);P(292,785,303,803,.18,1.65,wood);
- P(209,787,216,800,1.83,.12,0xe9dfd2);P(294,787,301,800,1.83,.12,0xe9dfd2);
- P(207,835,232,868,.18,6.3,wood);P(207,835,232,838,6.48,.12,0x5b4030);
- // BATHROOM — floating vanity, basin, mirror and WC.
- P(250,676,279,687,.18,2.1,wood);P(250,676,279,687,2.28,.14,0xe6e1d9);
- cyl(.38,.18,X(264),2.42,Z(681),0xf4f1eb);
- P(250,675,279,676,2.55,2.4,0x8b9698);
- cyl(.42,.12,X(282),.25,Z(697),0xf4f1eb);
- P(281,691,287,700,.18,1.8,0xf4f1eb);
- // SITOUT — planters with leafy accents.
- for(const [x,z] of [[443,685],[451,685],[443,704]]){
-  cyl(.42,.55,X(x),.18,Z(z),0x8b7564);
-  cyl(.28,1.2,X(x),.73,Z(z),green,12);
-  cyl(.12,.65,X(x)-.25,1.35,Z(z),0x65894d,10);
- }
- // Ambient ceiling fan detail, centered over the living space.
- cyl(.16,.12,X(397),4.45,Z(535),0x8a8a86,20);
- for(let i=0;i<3;i++){const blade=box(2.2,.08,.42,X(397),4.55,Z(535),0x8a8a86);blade.rotation.y=i*Math.PI/3;}
+ // Intentionally left clear. Add only the user's approved ground-floor design here.
 }
 
 let swiftModelPromise=null;
