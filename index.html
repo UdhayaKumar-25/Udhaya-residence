@@ -65,14 +65,15 @@ function loadApartmentLiving(){
  return apartmentLivingPromise;
 }
 function apartmentLiving(){
+ const target=G;
  loadApartmentLiving().then(source=>{
-  if(!G)return;
+  if(!target||G!==target)return;
   const scene=source.clone(true);scene.updateMatrixWorld(true);
   const section=scene.getObjectByName('Sala_Cozinha_4');
   if(!section)throw new Error('Sala_Cozinha section was not found in the apartment GLB');
-  G.attach(section);
+  target.attach(section);
   const bounds=new T.Box3().setFromObject(section),center=bounds.getCenter(new T.Vector3());
-  const pivot=new T.Group();pivot.position.copy(center);G.add(pivot);pivot.attach(section);
+  const pivot=new T.Group();pivot.position.copy(center);target.add(pivot);pivot.attach(section);
   pivot.rotation.y=Math.PI/2;pivot.scale.setScalar(.68);pivot.updateMatrixWorld(true);
   const fitted=new T.Box3().setFromObject(pivot),fittedCenter=fitted.getCenter(new T.Vector3());
   pivot.position.x+=X(399)-fittedCenter.x;pivot.position.z+=Z(571)-fittedCenter.z;pivot.position.y+=.15-fitted.min.y;
