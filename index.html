@@ -101,7 +101,7 @@ function loadSwiftModel(){
 function car(){
  // Load the extracted original Swift GLB as a standalone asset.
  const anchor=new T.Group();
- anchor.rotation.y=-Math.PI/2;
+ anchor.rotation.y=0; // Rotate the Swift from west to south.
  anchor.position.set(X(405),0,Z(825));
  G.add(anchor);
  loadSwiftModel().then(source=>{
