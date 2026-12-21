@@ -14,13 +14,12 @@ h1{font-size:16px;margin:0 auto 0 0}
 button{font:inherit;color:inherit;background:var(--btn);border:1px solid #8886;border-radius:6px;padding:6px 10px}
 button[aria-pressed=true]{background:#3a3b3f;color:#fff}
 #v{flex:1;min-height:0;touch-action:none}
-#model-status{position:fixed;left:12px;bottom:12px;z-index:5;max-width:calc(100% - 24px);padding:7px 11px;border-radius:7px;background:#252525e8;color:#fff;font:12px system-ui;box-shadow:0 2px 10px #0003}
 </style></head><body>
-<header><h1>Udhaykumar residence</h1></header><div id="v"></div><div id="model-status" role="status">Loading the original Swift 3D model…</div>
+<header><h1>Udhaykumar residence</h1></header><div id="v"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
-const T=THREE,el=document.getElementById('v'),R=new T.WebGLRenderer({antialias:true,alpha:true}),modelStatus=document.getElementById('model-status');
+const T=THREE,el=document.getElementById('v'),R=new T.WebGLRenderer({antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;el.appendChild(R.domElement);
 const S=new T.Scene(),C=new T.PerspectiveCamera(35,1,1,600);
 S.add(new T.HemisphereLight(0xffffff,0x77706a,.75));
@@ -49,53 +48,6 @@ function stairs(y,H){const st=[];for(let i=0;i<7;i++)st.push([300-i*11,622,311-i
  for(let i=0;i<10;i++)st.push([236+i*9.7,557,246+i*9.7,600]);
  st.forEach((r,i)=>{const h=(i+1)*.5;if(h<=H)P(...r,y+h-.5,.5,0x8d8580)})}
 function bed(a,b,c,d,y){P(a,b,c,d,y,1.2,wood);P(a+3,b+3,c-3,d-3,y+1.2,.5,white);P(a+3,b+(d-b)*.4,c-3,d-3,y+1.7,.15,0x9c7b70)}
-
-function cyl(r,h,x,y,z,c,segments=24){const m=new T.Mesh(new T.CylinderGeometry(r,r,h,segments),mat(c));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;G.add(m);return m}
-function detailBox(w,h,d,x,y,z,c){return box(w,h,d,x,y,z,c)}
-
-
-const furnitureModels={};
-function loadFurnitureAsset(key,url,nodeName,place,fitAxis,fitSize,rotationY=0){
- if(!furnitureModels[key]){
-  furnitureModels[key]=new Promise((resolve,reject)=>{
-   new T.GLTFLoader().load(url,gltf=>resolve(gltf.scene),undefined,err=>reject(err));
-  });
- }
- const target=G;
- furnitureModels[key].then(source=>{
-  if(!target||G!==target)return;
-  // Keep the complete GLB hierarchy: extracting a named child drops its parent transforms.
-  const model=source.clone(true);
-  if(!model.getObjectByName(nodeName))throw new Error(key+' model node not found: '+nodeName);
-  model.updateMatrixWorld(true);
-  const bounds=new T.Box3().setFromObject(model);
-  const size=bounds.getSize(new T.Vector3());
-  const horizontal=Math.max(size.x,size.z);
-  const factor=fitAxis==='height'?fitSize/size.y:fitSize/horizontal;
-  const pivot=new T.Group();
-  pivot.position.copy(bounds.getCenter(new T.Vector3()));
-  target.add(pivot);
-  pivot.attach(model);
-  pivot.scale.setScalar(factor);
-  pivot.rotation.y=rotationY;
-  pivot.updateMatrixWorld(true);
-  const fitted=new T.Box3().setFromObject(pivot),center=fitted.getCenter(new T.Vector3());
-  pivot.position.y+=.16-fitted.min.y;
-  pivot.position.x+=place.x-center.x;
-  pivot.position.z+=place.z-center.z;
-  pivot.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  if(typeof draw==='function')draw();
- }).catch(err=>{console.error(key+' model failed to load',err);modelStatus.textContent=key+' model failed to load';});
-}
-function groundFurniture(){
- // TV is fixed to the east wall and faces west toward the kitchen/living side.
- loadFurnitureAsset('tv','/Udhaya-residence/assets/tv-unit.glb?v=20261224','SmartTV_PSX',
-  {x:X(460),z:Z(570)},'height',2.8,Math.PI);
- // Sofa runs alongside the kitchen-side wall and faces east toward the TV.
- loadFurnitureAsset('sofa','/Udhaya-residence/assets/sofa.glb?v=20261228','Monterosso_Left_Hand_Facing_Corner_Sofa',
-  {x:X(250),z:Z(550)},'width',8.2,0);
-}
-
 let swiftModelPromise=null;
 function loadSwiftModel(){
  if(!swiftModelPromise){
@@ -137,8 +89,9 @@ function ground(H,cut){
  doors('205,404,234,414;401,677,407,720;263,720,295,726;304,720,338,726',0,H);
  stairs(0,10.5);
  if(!cut)return;
- // The approved apartment GLB supplies the living/kitchen furniture section.
- P(332,414,349,465,.15,2.5,wood);bed(216,774,294,870,.15);P(207,685,232,702,.15,1.4,white);P(280,670,294,685,.15,2.6,white);groundFurniture();car();
+ P(235,414,302,440,.15,3,white);P(302,414,326,501,.15,3,white);P(303,455,324,480,3.15,.1,char);P(242,419,264,437,3.15,.1,0x99a0a5);
+ P(332,472,356,575,.15,1.5,0x9b9691);P(332,472,340,575,1.65,1.3,0x9b9691);P(375,517,400,556,.15,1.3,wood);P(446,479,456,569,.15,1.8,wood);P(452,495,456,550,2.5,2.4,0x111111);
+ P(332,414,349,465,.15,2.5,wood);bed(216,774,294,870,.15);P(207,685,232,702,.15,1.4,white);P(280,670,294,685,.15,2.6,white);car();
  [['Kitchen 9\'4½" × 10\'9"',260,490],['Pooja 5\' × 4\'',366,440],['Living 9\'9" × 15\'',400,600],['Bath 6\'6" × 4\'',258,695],['Bedroom 10\'6" × 11\'4½"',272,800],['Parking',405,780],['Sitout',445,696]].forEach(l=>label(...l,H+1))}
 
 function first(y,H,cut){
