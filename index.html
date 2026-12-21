@@ -56,7 +56,7 @@ function car(){const old=G,g=G=new T.Group(),red=0xb3202a;
  for(const x of[-4,4])for(const z of[-2.6,2.6])for(const[r,w,c]of[[1.15,.8,0x151515],[.72,.86,0xc9ccd1],[.22,.92,0x444444]]){const m=new T.Mesh(new T.CylinderGeometry(r,r,w,24),mat(c));m.rotation.x=Math.PI/2;m.position.set(x,1.15,z);g.add(m)}
  for(const z of[-1.9,1.9]){box(.3,.4,1.2,6.25,2.3,z,0xfff6d5);box(.3,.9,.6,-6.15,2.5,z*1.25,0xff3b30);box(.45,.4,.7,2.8,3.4,z*1.65,red)}
  box(.15,.7,2.6,6.45,1.35,0,0x151515);
- g.rotation.y=-Math.PI/2;g.position.set(X(405),0,Z(825));G=old;G.add(g)}
+ g.rotation.y=Math.PI/2;g.position.set(X(405),0,Z(825));G=old;G.add(g)}
 function rail(a,b,c,d,y){P(a,b,c,d,y,3,glass,.35);P(a,b,c,d,y+3,.2,char)}
 
 function ground(H,cut){
