@@ -73,7 +73,7 @@ function loadFurnitureAsset(key,url,nodeName,place,fitAxis,fitSize,rotationY=0){
   const horizontal=Math.max(size.x,size.z);
   const factor=fitAxis==='height'?fitSize/size.y:fitSize/horizontal;
   const pivot=new T.Group();pivot.position.copy(bounds.getCenter(new T.Vector3()));target.add(pivot);pivot.attach(part);
-  pivot.scale.setScalar(factor);pivot.updateMatrixWorld(true);part.rotation.y+=rotationY;part.updateMatrixWorld(true);
+  pivot.scale.setScalar(factor);pivot.rotation.y=rotationY;pivot.updateMatrixWorld(true);
   const fitted=new T.Box3().setFromObject(pivot),center=fitted.getCenter(new T.Vector3());
   pivot.position.y+=.16-fitted.min.y;
   pivot.position.x+=place.x-center.x;pivot.position.z+=place.z-center.z;
@@ -83,10 +83,10 @@ function loadFurnitureAsset(key,url,nodeName,place,fitAxis,fitSize,rotationY=0){
 }
 function groundFurniture(){
  // TV is fixed to the east wall and faces west toward the kitchen/living side.
- loadFurnitureAsset('tv','/Udhaya-residence/assets/tv-unit.glb?v=20261221','SmartTV_PSX',
+ loadFurnitureAsset('tv','/Udhaya-residence/assets/tv-unit.glb?v=20261222','SmartTV_PSX',
   {x:X(460),z:Z(570)},'height',2.8,Math.PI);
  // Sofa runs alongside the kitchen-side wall and faces east toward the TV.
- loadFurnitureAsset('sofa','/Udhaya-residence/assets/sofa.glb?v=20261221','Monterosso_Left_Hand_Facing_Corner_Sofa',
+ loadFurnitureAsset('sofa','/Udhaya-residence/assets/sofa.glb?v=20261222','Monterosso_Left_Hand_Facing_Corner_Sofa',
   {x:X(410),z:Z(570)},'width',8.2,Math.PI/2);
 }
 
@@ -94,7 +94,7 @@ let swiftModelPromise=null;
 function loadSwiftModel(){
  if(!swiftModelPromise){
   swiftModelPromise=new Promise((resolve,reject)=>{
-   new T.GLTFLoader().load('/Udhaya-residence/assets/swift-2024.glb?v=20261221',gltf=>resolve(gltf.scene),undefined,err=>reject(new Error('Could not load the original Swift GLB: '+(err&&err.message?err.message:'check Pages asset URL'))));
+   new T.GLTFLoader().load('/Udhaya-residence/assets/swift-2024.glb?v=20261222',gltf=>resolve(gltf.scene),undefined,err=>reject(new Error('Could not load the original Swift GLB: '+(err&&err.message?err.message:'check Pages asset URL'))));
   });
  }
  return swiftModelPromise;
